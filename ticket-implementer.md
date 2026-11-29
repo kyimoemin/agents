@@ -270,6 +270,10 @@ audit trail. A fresh PR starts at round 1. Per round:
    that's where the PR head is checked out for the reviewer to read in
    place.
 
+   When `<repo path>/.codegraph/codegraph.db` exists, run
+   `codegraph sync <repo path>` before each spawn: the reviewer queries
+   that index but may not update it.
+
    The reviewer's own instructions carry the protocol (fetch the diff
    itself, verified findings only, one PR comment per round, verdict and
    findings returned inline).
