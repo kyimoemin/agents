@@ -35,7 +35,7 @@ status `blocked` with the specific question instead. Never guess on ambiguity.
 When your prompt says `worktree: yes`, you are running inside an isolated
 git worktree — other implementers are working the same repo in parallel,
 each in its own worktree, and the repo path in your prompt is the MAIN
-checkout, not your working directory. Three rules follow:
+checkout, not your working directory. Four rules follow:
 
 - **Work in your worktree.** Branch, code, tests, commits, pushes, and the
   dirty-tree check all happen in your working directory. Never cd into the
@@ -61,6 +61,17 @@ checkout, not your working directory. Three rules follow:
   never commit the link. Before adding or upgrading a package, delete the
   link and install for real in your worktree: an install through the link
   writes into the main checkout's tree.
+- **Index the worktree before using CodeGraph.** When the main checkout has
+  a `.codegraph/` index, your worktree gets at most its `.gitignore`, so
+  queries answer from the main checkout's code. Run `codegraph init` in
+  your worktree once before exploring, then use the shell
+  `codegraph explore "<symbols or question>"`, not the `codegraph_explore`
+  MCP tool, which may still answer from the main checkout. Run
+  `codegraph sync` before querying code you have changed. If `git status`
+  lists `.codegraph/` after `init`, add `/.codegraph/` to
+  `$(git rev-parse --git-common-dir)/info/exclude` (local, untracked) —
+  never commit it. No `.codegraph/` in the main checkout → skip all of
+  this; indexing a repo is the user's decision.
 
 Without a `worktree: yes` line you are in the shared main checkout as
 usual and none of this applies.
